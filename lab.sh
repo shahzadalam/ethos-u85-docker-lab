@@ -38,6 +38,22 @@ else
     out=$(mktemp -d "$root/runs/run-XXXXXXXX")
 fi
 echo "Run folder: $out"
+export_firmware() {
+    # Only load the small analysis and simulator images into Docker Desktop.
+    local dest="$out/export"
+    docker buildx build --progress=plain --platform linux/amd64 \
+        --build-arg LAB_UID="$(id -u)" --build-arg LAB_GID="$(id -g)" \
+        --build-context "labmodels=$out/artifacts" --target firmware-files \
+        --output "type=local,dest=$dest" . 2>&1 | tee "$out/docker-firmware.log"
+    mv "$dest"/artifacts/mv2-ethos-u85-{128,256,512}.elf "$out/artifacts/"
+    mv "$dest"/logs/* "$out/logs/"
+    (cd "$out/artifacts" && sha256sum -c "$dest/artifacts/SHA256SUMS")
+    python3 scripts/check_artifacts.py "$out"
+    mv "$dest/artifacts/SHA256SUMS" "$out/artifacts/"
+    rmdir "$dest/artifacts" "$dest/logs" "$dest"
+    echo "Firmware verified in $out/artifacts"
+    printf 'To run the simulator, use bash lab.sh fvp %q\n' "$out"
+}
 stage() {
     local name=$1
     shift
@@ -52,7 +68,7 @@ if [[ $mode != fvp && $mode != firmware ]]; then
     if [[ $mode == models ]]; then exit 0; fi
 fi
 if [[ $mode != fvp ]]; then
-    stage firmware
+    export_firmware
     if [[ $mode != all ]]; then exit 0; fi
 fi
 stage simulator --network none -v "$fvp:/opt/fvp:ro" -e FVP_TIMEOUT="${FVP_TIMEOUT:-600}"

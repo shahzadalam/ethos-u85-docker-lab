@@ -28,7 +28,7 @@ This recomputes the recorded comparison from three UART logs, checks the model h
 
 ## Run the experiment
 
-Use Docker Engine with Linux containers or Docker Desktop with WSL integration. The initial builds need internet access and substantial disk and RAM for PyTorch, ExecuTorch and submodules. The firmware build uses one compiler job at a time. Use a normal Linux user with Docker access. Keep your simulator installation outside the checkout.
+Use Docker with Buildx and Linux containers, or Docker Desktop with WSL integration. Check that `docker buildx version` works. The initial builds need internet access and substantial disk and RAM for PyTorch, ExecuTorch and submodules. The firmware build uses one compiler job at a time. Use a normal Linux user with Docker access. Keep your simulator installation outside the checkout.
 
 | Command | What runs | Requires FVP |
 |---|---|---|
@@ -50,6 +50,8 @@ If a firmware build stops after model compilation, rerun just the firmware stage
 previous=$(sed -n 's/^Run folder: //p' docker-build.log | head -1)
 bash lab.sh firmware "$previous"
 ```
+
+The firmware stage passes the selected PTEs to BuildKit as a named context. It links the runners inside the builder and exports only the three ELFs, checksums and logs. This avoids loading the full toolchain image into Docker Desktop. The source checkout and compiled libraries can still take substantial space in the builder cache. The script checks each ELF against its PTE and then prints the exact command for FVP execution.
 
 **For the full run**, obtain the Linux x86-64 Corstone-320 FVP from Arm, review its terms and install it using [Arm's instructions](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/mlek/fvp/). Set `FVP_ROOT` to the installation directory containing `models/`. The container mounts it read-only and runs the simulator with networking disabled. The FVP is supplied by the learner.
 
@@ -75,4 +77,4 @@ If your FVP needs a host-specific setup, use `bash lab.sh build` and then `bash 
 
 ## Verification status
 
-The archived firmware builds and simulator runs came from Ubuntu WSL. The six analysis checks and three PTE builds also passed inside Docker on WSL. The new PTEs only differ from the original files in the anonymized debug path. The Docker firmware build and the mounted FVP run still need a clean end-to-end test. External build dependencies and the local FVP version can change results. See [lab notes](LAB.md) before interpreting differences.
+The archived firmware builds and simulator runs came from Ubuntu WSL. The six analysis checks and three PTE builds also passed inside Docker on WSL. The new PTEs only differ from the original files in the anonymized debug path. The ExecuTorch wheel and Arm runtime libraries built in Docker on WSL. The new local ELF export and mounted FVP run still need an end-to-end Docker test. External build dependencies and the local FVP version can change results. See [lab notes](LAB.md) before interpreting differences.

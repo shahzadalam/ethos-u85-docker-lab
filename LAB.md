@@ -28,6 +28,7 @@ The archived logs retain the compiler and simulator evidence, including build wa
 | Symptom | What to check |
 |---|---|
 | Docker cannot connect | Start the engine, enable WSL integration and run `docker info` in this distribution. |
+| Docker Desktop reports `read-only file system` or `SIGBUS` during image export | Check free space on the Windows volume holding the Docker disk and in WSL. Save work, restart Docker Desktop and test a small writable container. Preserve the cache. Once writes work, use `bash lab.sh firmware` with the previous run folder. If writes still fail, collect Docker Desktop diagnostics before rebuilding. |
 | Compiler killed or disk full | Inspect Docker memory and disk allocation. Use the model stage first. The firmware stage needs the full source checkout and native toolchains. |
 | Git patching failure | The initial WSL log had six identity errors. Its helper printed “Patched” even after a failure. The container sets a build-only identity and checks the patch result. Inspect the first failure in the new log. |
 | Memory macro or linker warnings | The WSL build redefined ETHOSU_MODEL and ETHOSU_ARENA and reported .ddr, .sram and RWX segment diagnostics. Verify effective definitions, linker placement and timing settings before claiming memory fit or hardware performance. |

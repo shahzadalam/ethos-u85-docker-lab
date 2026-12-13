@@ -40,6 +40,19 @@ RUN bash scripts/toolchain.sh
 COPY . /lab/
 CMD ["bash","scripts/firmware.sh","/out"]
 
+# Keep the expensive checkout and compiled libraries in the builder cache.
+# labmodels is the selected run's artifacts directory, supplied by lab.sh.
+FROM firmware AS link-runners
+RUN mkdir -p /home/ubuntu/out/artifacts /home/ubuntu/out/logs
+COPY --from=labmodels --chown=ubuntu:ubuntu /manifest.json /mv2-ethos-u85-*.pte /home/ubuntu/out/artifacts/
+RUN python3 scripts/check_artifacts.py /home/ubuntu/out --pte-only && \
+    bash scripts/firmware.sh /home/ubuntu/out
+
+# The local exporter writes this small subset directly to the run directory.
+FROM scratch AS firmware-files
+COPY --from=link-runners /home/ubuntu/out/artifacts/*.elf /home/ubuntu/out/artifacts/SHA256SUMS /artifacts/
+COPY --from=link-runners /home/ubuntu/out/logs/ /logs/
+
 FROM base AS simulator
 USER ubuntu
 COPY . /lab/
