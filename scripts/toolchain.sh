@@ -1,15 +1,6 @@
 #!/usr/bin/env bash
-# Runs in an isolated Docker build stage. No FVP installer or acceptance flag.
 set -eo pipefail
-cd /opt/lab
-rev=7b220c6f4ecc0a8b504a9c516e5643a2cf2d4376
-git init -q et
-cd et
-git remote add origin https://github.com/pytorch/executorch.git
-git fetch --depth 1 origin "$rev"
-git checkout --detach FETCH_HEAD
-test "$(git rev-parse HEAD)" = "$rev"
-git submodule update --init --recursive --jobs 2
+cd "$EXECUTORCH_ROOT"
 # Host build compatibility changes, confined to this checkout.
 sed -i 's/hexdigits\[16\] = "0123456789ABCDEF"/hexdigits[] = "0123456789ABCDEF"/' third-party/flatcc/include/flatcc/portable/grisu3_print.h
 header=backends/apple/coreml/runtime/inmemoryfs/memory_buffer.hpp

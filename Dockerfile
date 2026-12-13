@@ -32,6 +32,9 @@ USER ubuntu
 ENV GIT_AUTHOR_NAME="Lab Builder" GIT_COMMITTER_NAME="Lab Builder" \
     GIT_AUTHOR_EMAIL=lab@example.invalid GIT_COMMITTER_EMAIL=lab@example.invalid \
     CMAKE_BUILD_PARALLEL_LEVEL=1 MAX_JOBS=1
+ENV EXECUTORCH_ROOT=/opt/lab/executorch
+COPY scripts/checkout.sh /lab/scripts/
+RUN bash scripts/checkout.sh
 COPY scripts/toolchain.sh /lab/scripts/
 RUN bash scripts/toolchain.sh
 COPY . /lab/

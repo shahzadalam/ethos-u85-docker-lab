@@ -8,8 +8,8 @@ if [[ $mode == reference ]]; then
     exec python3 scripts/report.py --reference
 fi
 case "$mode" in
-    models|build|all|fvp) ;;
-    *) echo 'Usage: bash lab.sh [reference|models|build|all|fvp RUN_DIRECTORY]'; exit 2 ;;
+    models|build|all|firmware|fvp) ;;
+    *) echo 'Usage: bash lab.sh [reference|models|build|all|firmware RUN_DIRECTORY|fvp RUN_DIRECTORY]'; exit 2 ;;
 esac
 [[ $(uname -m) == x86_64 ]] || { echo 'Use Linux x86-64 or Ubuntu WSL2 on x86-64.'; exit 2; }
 docker info >/dev/null || { echo 'Start Docker and enable WSL integration if applicable.'; exit 2; }
@@ -18,7 +18,19 @@ if [[ $mode == all || $mode == fvp ]]; then
     [[ -d $fvp/models ]] || { echo 'Set FVP_ROOT to an installed Corstone-320 directory containing models/.'; exit 2; }
     fvp=$(realpath "$fvp")
 fi
-if [[ $mode == fvp ]]; then
+if [[ $mode == firmware ]]; then
+    # Reuse only validated model data. Preserve the previous attempt and all its logs.
+    prev=$(realpath "${2:?Pass a run folder with completed model compilation}")
+    cmp reference/pte-manifest.json "$prev/artifacts/manifest.json"
+    python3 scripts/check_artifacts.py "$prev" --pte-only
+    test -s "$prev/reports/summary.csv" || { echo 'Missing MLIA summary'; exit 2; }
+    mkdir -p runs
+    out=$(mktemp -d "$root/runs/run-XXXXXXXX")
+    mkdir "$out/artifacts" "$out/logs"
+    cp "$prev/artifacts/"{manifest.json,mv2-ethos-u85-{128,256,512}.pte} "$out/artifacts/"
+    cp -r "$prev/reports" "$out/"
+    printf '%s\n' "$prev" > "$out/model-run.txt"
+elif [[ $mode == fvp ]]; then
     out=$(realpath "${2:?Pass the folder from bash lab.sh build}")
     [[ -s $out/artifacts/SHA256SUMS && ! -e $out/index.html ]] || { echo 'Use a completed build without an existing live report.'; exit 2; }
 else
@@ -35,11 +47,13 @@ stage() {
     docker image inspect "$tag" --format '{{.Id}}' > "$out/image-$name.txt"
     docker run --rm --platform linux/amd64 -v "$out:/out" "$@" "$tag" 2>&1 | tee "$out/stage-$name.log"
 }
-if [[ $mode != fvp ]]; then
+if [[ $mode != fvp && $mode != firmware ]]; then
     stage analyze
     if [[ $mode == models ]]; then exit 0; fi
+fi
+if [[ $mode != fvp ]]; then
     stage firmware
-    if [[ $mode == build ]]; then exit 0; fi
+    if [[ $mode != all ]]; then exit 0; fi
 fi
 stage simulator --network none -v "$fvp:/opt/fvp:ro" -e FVP_TIMEOUT="${FVP_TIMEOUT:-600}"
 echo "Open $out/index.html"

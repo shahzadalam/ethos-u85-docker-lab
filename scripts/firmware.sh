@@ -3,7 +3,7 @@ set -eo pipefail
 out=$(realpath "$1")
 cmp /lab/reference/pte-manifest.json "$out/artifacts/manifest.json"
 source /opt/lab/et-env/bin/activate
-cd /opt/lab/et
+cd "$EXECUTORCH_ROOT"
 source examples/arm/ethos-u-scratch/setup_path.sh
 git rev-parse HEAD > "$out/logs/executorch-revision.txt"
 arm-none-eabi-gcc --version > "$out/logs/toolchain.txt"
