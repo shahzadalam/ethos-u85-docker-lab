@@ -1,0 +1,1699 @@
+{
+    "schema_version": "1.3.0",
+    "run_id": "a3e11abd-5de3-4fdb-a309-0a031964a578",
+    "timestamp": "2026-12-13T11:01:42.282163+00:00",
+    "tool": {
+        "name": "mlia",
+        "version": "0.14.2"
+    },
+    "target": {
+        "profile_name": "u85-256-mid",
+        "target_type": "npu",
+        "components": [
+            {
+                "type": "npu",
+                "family": "ethos-u85",
+                "variant": "256"
+            }
+        ],
+        "configuration": {
+            "target": "ethos-u85",
+            "mac": 256,
+            "profile_name": "u85-256-mid"
+        }
+    },
+    "model": {
+        "name": "output_tag1_TOSA-1.0+INT+int16.tosa",
+        "format": "tosa",
+        "hash": "34bb3b2a2b47f63d4ae6fe087a3aa3d10bc4e2db0d0b9bf01508acd2b15c22a7",
+        "size_bytes": 3807416
+    },
+    "context": {
+        "cli_arguments": [
+            "mlia",
+            "check",
+            "/lab/model/output_tag1_TOSA-1.0+INT+int16.tosa",
+            "--target-profile",
+            "/lab/profiles/u85-256-mid.toml",
+            "--backend",
+            "vela",
+            "--compatibility",
+            "--json",
+            "--output-dir",
+            "/lab/check-256-compatibility"
+        ]
+    },
+    "backends": [
+        {
+            "id": "vela",
+            "name": "Vela Compiler",
+            "version": "4.4.1",
+            "configuration": {
+                "system_config": "Ethos_U85_SYS_DRAM_Mid",
+                "memory_mode": "Dedicated_Sram_384KB",
+                "accelerator_config": "ethos-u85-256",
+                "max_block_dependency": 3,
+                "tensor_allocator": "HillClimb",
+                "optimization_strategy": "Performance"
+            }
+        }
+    ],
+    "results": [
+        {
+            "kind": "compatibility",
+            "status": "ok",
+            "producer": "vela",
+            "status_summary": "Compatible \u2014 100/100 operators",
+            "metrics": [
+                {
+                    "name": "accelerator_operator_percentage",
+                    "unit": "%",
+                    "value": 100.0
+                }
+            ],
+            "checks": [
+                {
+                    "id": "npu_support_performance_layer/0",
+                    "status": "pass",
+                    "entity_id": "performance_layer/0"
+                },
+                {
+                    "id": "npu_support_performance_layer/1",
+                    "status": "pass",
+                    "entity_id": "performance_layer/1"
+                },
+                {
+                    "id": "npu_support_performance_layer/2",
+                    "status": "pass",
+                    "entity_id": "performance_layer/2"
+                },
+                {
+                    "id": "npu_support_performance_layer/3",
+                    "status": "pass",
+                    "entity_id": "performance_layer/3"
+                },
+                {
+                    "id": "npu_support_performance_layer/4",
+                    "status": "pass",
+                    "entity_id": "performance_layer/4"
+                },
+                {
+                    "id": "npu_support_performance_layer/5",
+                    "status": "pass",
+                    "entity_id": "performance_layer/5"
+                },
+                {
+                    "id": "npu_support_performance_layer/6",
+                    "status": "pass",
+                    "entity_id": "performance_layer/6"
+                },
+                {
+                    "id": "npu_support_performance_layer/7",
+                    "status": "pass",
+                    "entity_id": "performance_layer/7"
+                },
+                {
+                    "id": "npu_support_performance_layer/8",
+                    "status": "pass",
+                    "entity_id": "performance_layer/8"
+                },
+                {
+                    "id": "npu_support_performance_layer/9",
+                    "status": "pass",
+                    "entity_id": "performance_layer/9"
+                },
+                {
+                    "id": "npu_support_performance_layer/10",
+                    "status": "pass",
+                    "entity_id": "performance_layer/10"
+                },
+                {
+                    "id": "npu_support_performance_layer/11",
+                    "status": "pass",
+                    "entity_id": "performance_layer/11"
+                },
+                {
+                    "id": "npu_support_performance_layer/12",
+                    "status": "pass",
+                    "entity_id": "performance_layer/12"
+                },
+                {
+                    "id": "npu_support_performance_layer/13",
+                    "status": "pass",
+                    "entity_id": "performance_layer/13"
+                },
+                {
+                    "id": "npu_support_performance_layer/14",
+                    "status": "pass",
+                    "entity_id": "performance_layer/14"
+                },
+                {
+                    "id": "npu_support_performance_layer/15",
+                    "status": "pass",
+                    "entity_id": "performance_layer/15"
+                },
+                {
+                    "id": "npu_support_performance_layer/16",
+                    "status": "pass",
+                    "entity_id": "performance_layer/16"
+                },
+                {
+                    "id": "npu_support_performance_layer/17",
+                    "status": "pass",
+                    "entity_id": "performance_layer/17"
+                },
+                {
+                    "id": "npu_support_performance_layer/18",
+                    "status": "pass",
+                    "entity_id": "performance_layer/18"
+                },
+                {
+                    "id": "npu_support_performance_layer/19",
+                    "status": "pass",
+                    "entity_id": "performance_layer/19"
+                },
+                {
+                    "id": "npu_support_performance_layer/20",
+                    "status": "pass",
+                    "entity_id": "performance_layer/20"
+                },
+                {
+                    "id": "npu_support_performance_layer/21",
+                    "status": "pass",
+                    "entity_id": "performance_layer/21"
+                },
+                {
+                    "id": "npu_support_performance_layer/22",
+                    "status": "pass",
+                    "entity_id": "performance_layer/22"
+                },
+                {
+                    "id": "npu_support_performance_layer/23",
+                    "status": "pass",
+                    "entity_id": "performance_layer/23"
+                },
+                {
+                    "id": "npu_support_performance_layer/24",
+                    "status": "pass",
+                    "entity_id": "performance_layer/24"
+                },
+                {
+                    "id": "npu_support_performance_layer/25",
+                    "status": "pass",
+                    "entity_id": "performance_layer/25"
+                },
+                {
+                    "id": "npu_support_performance_layer/26",
+                    "status": "pass",
+                    "entity_id": "performance_layer/26"
+                },
+                {
+                    "id": "npu_support_performance_layer/27",
+                    "status": "pass",
+                    "entity_id": "performance_layer/27"
+                },
+                {
+                    "id": "npu_support_performance_layer/28",
+                    "status": "pass",
+                    "entity_id": "performance_layer/28"
+                },
+                {
+                    "id": "npu_support_performance_layer/29",
+                    "status": "pass",
+                    "entity_id": "performance_layer/29"
+                },
+                {
+                    "id": "npu_support_performance_layer/30",
+                    "status": "pass",
+                    "entity_id": "performance_layer/30"
+                },
+                {
+                    "id": "npu_support_performance_layer/31",
+                    "status": "pass",
+                    "entity_id": "performance_layer/31"
+                },
+                {
+                    "id": "npu_support_performance_layer/32",
+                    "status": "pass",
+                    "entity_id": "performance_layer/32"
+                },
+                {
+                    "id": "npu_support_performance_layer/33",
+                    "status": "pass",
+                    "entity_id": "performance_layer/33"
+                },
+                {
+                    "id": "npu_support_performance_layer/34",
+                    "status": "pass",
+                    "entity_id": "performance_layer/34"
+                },
+                {
+                    "id": "npu_support_performance_layer/35",
+                    "status": "pass",
+                    "entity_id": "performance_layer/35"
+                },
+                {
+                    "id": "npu_support_performance_layer/36",
+                    "status": "pass",
+                    "entity_id": "performance_layer/36"
+                },
+                {
+                    "id": "npu_support_performance_layer/37",
+                    "status": "pass",
+                    "entity_id": "performance_layer/37"
+                },
+                {
+                    "id": "npu_support_performance_layer/38",
+                    "status": "pass",
+                    "entity_id": "performance_layer/38"
+                },
+                {
+                    "id": "npu_support_performance_layer/39",
+                    "status": "pass",
+                    "entity_id": "performance_layer/39"
+                },
+                {
+                    "id": "npu_support_performance_layer/40",
+                    "status": "pass",
+                    "entity_id": "performance_layer/40"
+                },
+                {
+                    "id": "npu_support_performance_layer/41",
+                    "status": "pass",
+                    "entity_id": "performance_layer/41"
+                },
+                {
+                    "id": "npu_support_performance_layer/42",
+                    "status": "pass",
+                    "entity_id": "performance_layer/42"
+                },
+                {
+                    "id": "npu_support_performance_layer/43",
+                    "status": "pass",
+                    "entity_id": "performance_layer/43"
+                },
+                {
+                    "id": "npu_support_performance_layer/44",
+                    "status": "pass",
+                    "entity_id": "performance_layer/44"
+                },
+                {
+                    "id": "npu_support_performance_layer/45",
+                    "status": "pass",
+                    "entity_id": "performance_layer/45"
+                },
+                {
+                    "id": "npu_support_performance_layer/46",
+                    "status": "pass",
+                    "entity_id": "performance_layer/46"
+                },
+                {
+                    "id": "npu_support_performance_layer/47",
+                    "status": "pass",
+                    "entity_id": "performance_layer/47"
+                },
+                {
+                    "id": "npu_support_performance_layer/48",
+                    "status": "pass",
+                    "entity_id": "performance_layer/48"
+                },
+                {
+                    "id": "npu_support_performance_layer/49",
+                    "status": "pass",
+                    "entity_id": "performance_layer/49"
+                },
+                {
+                    "id": "npu_support_performance_layer/50",
+                    "status": "pass",
+                    "entity_id": "performance_layer/50"
+                },
+                {
+                    "id": "npu_support_performance_layer/51",
+                    "status": "pass",
+                    "entity_id": "performance_layer/51"
+                },
+                {
+                    "id": "npu_support_performance_layer/52",
+                    "status": "pass",
+                    "entity_id": "performance_layer/52"
+                },
+                {
+                    "id": "npu_support_performance_layer/53",
+                    "status": "pass",
+                    "entity_id": "performance_layer/53"
+                },
+                {
+                    "id": "npu_support_performance_layer/54",
+                    "status": "pass",
+                    "entity_id": "performance_layer/54"
+                },
+                {
+                    "id": "npu_support_performance_layer/55",
+                    "status": "pass",
+                    "entity_id": "performance_layer/55"
+                },
+                {
+                    "id": "npu_support_performance_layer/56",
+                    "status": "pass",
+                    "entity_id": "performance_layer/56"
+                },
+                {
+                    "id": "npu_support_performance_layer/57",
+                    "status": "pass",
+                    "entity_id": "performance_layer/57"
+                },
+                {
+                    "id": "npu_support_performance_layer/58",
+                    "status": "pass",
+                    "entity_id": "performance_layer/58"
+                },
+                {
+                    "id": "npu_support_performance_layer/59",
+                    "status": "pass",
+                    "entity_id": "performance_layer/59"
+                },
+                {
+                    "id": "npu_support_performance_layer/60",
+                    "status": "pass",
+                    "entity_id": "performance_layer/60"
+                },
+                {
+                    "id": "npu_support_performance_layer/61",
+                    "status": "pass",
+                    "entity_id": "performance_layer/61"
+                },
+                {
+                    "id": "npu_support_performance_layer/62",
+                    "status": "pass",
+                    "entity_id": "performance_layer/62"
+                },
+                {
+                    "id": "npu_support_performance_layer/63",
+                    "status": "pass",
+                    "entity_id": "performance_layer/63"
+                },
+                {
+                    "id": "npu_support_performance_layer/64",
+                    "status": "pass",
+                    "entity_id": "performance_layer/64"
+                },
+                {
+                    "id": "npu_support_performance_layer/65",
+                    "status": "pass",
+                    "entity_id": "performance_layer/65"
+                },
+                {
+                    "id": "npu_support_performance_layer/66",
+                    "status": "pass",
+                    "entity_id": "performance_layer/66"
+                },
+                {
+                    "id": "npu_support_performance_layer/67",
+                    "status": "pass",
+                    "entity_id": "performance_layer/67"
+                },
+                {
+                    "id": "npu_support_performance_layer/68",
+                    "status": "pass",
+                    "entity_id": "performance_layer/68"
+                },
+                {
+                    "id": "npu_support_performance_layer/69",
+                    "status": "pass",
+                    "entity_id": "performance_layer/69"
+                },
+                {
+                    "id": "npu_support_performance_layer/70",
+                    "status": "pass",
+                    "entity_id": "performance_layer/70"
+                },
+                {
+                    "id": "npu_support_performance_layer/71",
+                    "status": "pass",
+                    "entity_id": "performance_layer/71"
+                },
+                {
+                    "id": "npu_support_performance_layer/72",
+                    "status": "pass",
+                    "entity_id": "performance_layer/72"
+                },
+                {
+                    "id": "npu_support_performance_layer/73",
+                    "status": "pass",
+                    "entity_id": "performance_layer/73"
+                },
+                {
+                    "id": "npu_support_performance_layer/74",
+                    "status": "pass",
+                    "entity_id": "performance_layer/74"
+                },
+                {
+                    "id": "npu_support_performance_layer/75",
+                    "status": "pass",
+                    "entity_id": "performance_layer/75"
+                },
+                {
+                    "id": "npu_support_performance_layer/76",
+                    "status": "pass",
+                    "entity_id": "performance_layer/76"
+                },
+                {
+                    "id": "npu_support_performance_layer/77",
+                    "status": "pass",
+                    "entity_id": "performance_layer/77"
+                },
+                {
+                    "id": "npu_support_performance_layer/78",
+                    "status": "pass",
+                    "entity_id": "performance_layer/78"
+                },
+                {
+                    "id": "npu_support_performance_layer/79",
+                    "status": "pass",
+                    "entity_id": "performance_layer/79"
+                },
+                {
+                    "id": "npu_support_performance_layer/80",
+                    "status": "pass",
+                    "entity_id": "performance_layer/80"
+                },
+                {
+                    "id": "npu_support_performance_layer/81",
+                    "status": "pass",
+                    "entity_id": "performance_layer/81"
+                },
+                {
+                    "id": "npu_support_performance_layer/82",
+                    "status": "pass",
+                    "entity_id": "performance_layer/82"
+                },
+                {
+                    "id": "npu_support_performance_layer/83",
+                    "status": "pass",
+                    "entity_id": "performance_layer/83"
+                },
+                {
+                    "id": "npu_support_performance_layer/84",
+                    "status": "pass",
+                    "entity_id": "performance_layer/84"
+                },
+                {
+                    "id": "npu_support_performance_layer/85",
+                    "status": "pass",
+                    "entity_id": "performance_layer/85"
+                },
+                {
+                    "id": "npu_support_performance_layer/86",
+                    "status": "pass",
+                    "entity_id": "performance_layer/86"
+                },
+                {
+                    "id": "npu_support_performance_layer/87",
+                    "status": "pass",
+                    "entity_id": "performance_layer/87"
+                },
+                {
+                    "id": "npu_support_performance_layer/88",
+                    "status": "pass",
+                    "entity_id": "performance_layer/88"
+                },
+                {
+                    "id": "npu_support_performance_layer/89",
+                    "status": "pass",
+                    "entity_id": "performance_layer/89"
+                },
+                {
+                    "id": "npu_support_performance_layer/90",
+                    "status": "pass",
+                    "entity_id": "performance_layer/90"
+                },
+                {
+                    "id": "npu_support_performance_layer/91",
+                    "status": "pass",
+                    "entity_id": "performance_layer/91"
+                },
+                {
+                    "id": "npu_support_performance_layer/92",
+                    "status": "pass",
+                    "entity_id": "performance_layer/92"
+                },
+                {
+                    "id": "npu_support_performance_layer/93",
+                    "status": "pass",
+                    "entity_id": "performance_layer/93"
+                },
+                {
+                    "id": "npu_support_performance_layer/94",
+                    "status": "pass",
+                    "entity_id": "performance_layer/94"
+                },
+                {
+                    "id": "npu_support_performance_layer/95",
+                    "status": "pass",
+                    "entity_id": "performance_layer/95"
+                },
+                {
+                    "id": "npu_support_performance_layer/96",
+                    "status": "pass",
+                    "entity_id": "performance_layer/96"
+                },
+                {
+                    "id": "npu_support_performance_layer/97",
+                    "status": "pass",
+                    "entity_id": "performance_layer/97"
+                },
+                {
+                    "id": "npu_support_performance_layer/98",
+                    "status": "pass",
+                    "entity_id": "performance_layer/98"
+                },
+                {
+                    "id": "npu_support_performance_layer/99",
+                    "status": "pass",
+                    "entity_id": "performance_layer/99"
+                }
+            ],
+            "entities": [
+                {
+                    "id": "performance_layer/0",
+                    "kind": "performance_layer",
+                    "name": "tosa_transpose_default",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Transpose",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 0
+                    }
+                },
+                {
+                    "id": "performance_layer/1",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 1
+                    }
+                },
+                {
+                    "id": "performance_layer/2",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 2
+                    }
+                },
+                {
+                    "id": "performance_layer/3",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_1",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 3
+                    }
+                },
+                {
+                    "id": "performance_layer/4",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_1",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 4
+                    }
+                },
+                {
+                    "id": "performance_layer/5",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_2",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 5
+                    }
+                },
+                {
+                    "id": "performance_layer/6",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_2",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 6
+                    }
+                },
+                {
+                    "id": "performance_layer/7",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_2",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 7
+                    }
+                },
+                {
+                    "id": "performance_layer/8",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_3",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 8
+                    }
+                },
+                {
+                    "id": "performance_layer/9",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_3",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 9
+                    }
+                },
+                {
+                    "id": "performance_layer/10",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_5",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 10
+                    }
+                },
+                {
+                    "id": "performance_layer/11",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_4",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 11
+                    }
+                },
+                {
+                    "id": "performance_layer/12",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_4",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 12
+                    }
+                },
+                {
+                    "id": "performance_layer/13",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_5",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 13
+                    }
+                },
+                {
+                    "id": "performance_layer/14",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_5",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 14
+                    }
+                },
+                {
+                    "id": "performance_layer/15",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_8",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 15
+                    }
+                },
+                {
+                    "id": "performance_layer/16",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 16
+                    }
+                },
+                {
+                    "id": "performance_layer/17",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_6",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 17
+                    }
+                },
+                {
+                    "id": "performance_layer/18",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_6",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 18
+                    }
+                },
+                {
+                    "id": "performance_layer/19",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_7",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 19
+                    }
+                },
+                {
+                    "id": "performance_layer/20",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_7",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 20
+                    }
+                },
+                {
+                    "id": "performance_layer/21",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_11",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 21
+                    }
+                },
+                {
+                    "id": "performance_layer/22",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_8",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 22
+                    }
+                },
+                {
+                    "id": "performance_layer/23",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_8",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 23
+                    }
+                },
+                {
+                    "id": "performance_layer/24",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_9",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 24
+                    }
+                },
+                {
+                    "id": "performance_layer/25",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_9",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 25
+                    }
+                },
+                {
+                    "id": "performance_layer/26",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_14",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 26
+                    }
+                },
+                {
+                    "id": "performance_layer/27",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_1",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 27
+                    }
+                },
+                {
+                    "id": "performance_layer/28",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_10",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 28
+                    }
+                },
+                {
+                    "id": "performance_layer/29",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_10",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 29
+                    }
+                },
+                {
+                    "id": "performance_layer/30",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_11",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 30
+                    }
+                },
+                {
+                    "id": "performance_layer/31",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_11",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 31
+                    }
+                },
+                {
+                    "id": "performance_layer/32",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_17",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 32
+                    }
+                },
+                {
+                    "id": "performance_layer/33",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_2",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 33
+                    }
+                },
+                {
+                    "id": "performance_layer/34",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_12",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 34
+                    }
+                },
+                {
+                    "id": "performance_layer/35",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_12",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 35
+                    }
+                },
+                {
+                    "id": "performance_layer/36",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_13",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 36
+                    }
+                },
+                {
+                    "id": "performance_layer/37",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_13",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 37
+                    }
+                },
+                {
+                    "id": "performance_layer/38",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_20",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 38
+                    }
+                },
+                {
+                    "id": "performance_layer/39",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_14",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 39
+                    }
+                },
+                {
+                    "id": "performance_layer/40",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_14",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 40
+                    }
+                },
+                {
+                    "id": "performance_layer/41",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_15",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 41
+                    }
+                },
+                {
+                    "id": "performance_layer/42",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_15",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 42
+                    }
+                },
+                {
+                    "id": "performance_layer/43",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_23",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 43
+                    }
+                },
+                {
+                    "id": "performance_layer/44",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_3",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 44
+                    }
+                },
+                {
+                    "id": "performance_layer/45",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_16",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 45
+                    }
+                },
+                {
+                    "id": "performance_layer/46",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_16",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 46
+                    }
+                },
+                {
+                    "id": "performance_layer/47",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_17",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 47
+                    }
+                },
+                {
+                    "id": "performance_layer/48",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_17",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 48
+                    }
+                },
+                {
+                    "id": "performance_layer/49",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_26",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 49
+                    }
+                },
+                {
+                    "id": "performance_layer/50",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_4",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 50
+                    }
+                },
+                {
+                    "id": "performance_layer/51",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_18",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 51
+                    }
+                },
+                {
+                    "id": "performance_layer/52",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_18",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 52
+                    }
+                },
+                {
+                    "id": "performance_layer/53",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_19",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 53
+                    }
+                },
+                {
+                    "id": "performance_layer/54",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_19",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 54
+                    }
+                },
+                {
+                    "id": "performance_layer/55",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_29",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 55
+                    }
+                },
+                {
+                    "id": "performance_layer/56",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_5",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 56
+                    }
+                },
+                {
+                    "id": "performance_layer/57",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_20",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 57
+                    }
+                },
+                {
+                    "id": "performance_layer/58",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_20",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 58
+                    }
+                },
+                {
+                    "id": "performance_layer/59",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_21",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 59
+                    }
+                },
+                {
+                    "id": "performance_layer/60",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_21",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 60
+                    }
+                },
+                {
+                    "id": "performance_layer/61",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_32",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 61
+                    }
+                },
+                {
+                    "id": "performance_layer/62",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_22",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 62
+                    }
+                },
+                {
+                    "id": "performance_layer/63",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_22",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 63
+                    }
+                },
+                {
+                    "id": "performance_layer/64",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_23",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 64
+                    }
+                },
+                {
+                    "id": "performance_layer/65",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_23",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 65
+                    }
+                },
+                {
+                    "id": "performance_layer/66",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_35",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 66
+                    }
+                },
+                {
+                    "id": "performance_layer/67",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_6",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 67
+                    }
+                },
+                {
+                    "id": "performance_layer/68",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_24",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 68
+                    }
+                },
+                {
+                    "id": "performance_layer/69",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_24",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 69
+                    }
+                },
+                {
+                    "id": "performance_layer/70",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_25",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 70
+                    }
+                },
+                {
+                    "id": "performance_layer/71",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_25",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 71
+                    }
+                },
+                {
+                    "id": "performance_layer/72",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_38",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 72
+                    }
+                },
+                {
+                    "id": "performance_layer/73",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_7",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 73
+                    }
+                },
+                {
+                    "id": "performance_layer/74",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_26",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 74
+                    }
+                },
+                {
+                    "id": "performance_layer/75",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_26",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 75
+                    }
+                },
+                {
+                    "id": "performance_layer/76",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_27",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 76
+                    }
+                },
+                {
+                    "id": "performance_layer/77",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_27",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 77
+                    }
+                },
+                {
+                    "id": "performance_layer/78",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_41",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 78
+                    }
+                },
+                {
+                    "id": "performance_layer/79",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_28",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 79
+                    }
+                },
+                {
+                    "id": "performance_layer/80",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_28",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 80
+                    }
+                },
+                {
+                    "id": "performance_layer/81",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_29",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 81
+                    }
+                },
+                {
+                    "id": "performance_layer/82",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_29",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 82
+                    }
+                },
+                {
+                    "id": "performance_layer/83",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_44",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 83
+                    }
+                },
+                {
+                    "id": "performance_layer/84",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_8",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 84
+                    }
+                },
+                {
+                    "id": "performance_layer/85",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_30",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 85
+                    }
+                },
+                {
+                    "id": "performance_layer/86",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_30",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 86
+                    }
+                },
+                {
+                    "id": "performance_layer/87",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_31",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 87
+                    }
+                },
+                {
+                    "id": "performance_layer/88",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_31",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 88
+                    }
+                },
+                {
+                    "id": "performance_layer/89",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_47",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 89
+                    }
+                },
+                {
+                    "id": "performance_layer/90",
+                    "kind": "performance_layer",
+                    "name": "aten_add_tensor_9",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Add",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 90
+                    }
+                },
+                {
+                    "id": "performance_layer/91",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_32",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 91
+                    }
+                },
+                {
+                    "id": "performance_layer/92",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_32",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 92
+                    }
+                },
+                {
+                    "id": "performance_layer/93",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_33",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "DepthwiseConv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 93
+                    }
+                },
+                {
+                    "id": "performance_layer/94",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_33",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 94
+                    }
+                },
+                {
+                    "id": "performance_layer/95",
+                    "kind": "performance_layer",
+                    "name": "aten_convolution_default_50",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 95
+                    }
+                },
+                {
+                    "id": "performance_layer/96",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_34",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 96
+                    }
+                },
+                {
+                    "id": "performance_layer/97",
+                    "kind": "performance_layer",
+                    "name": "aten_clamp_default_34",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Clamp",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 97
+                    }
+                },
+                {
+                    "id": "performance_layer/98",
+                    "kind": "performance_layer",
+                    "name": "aten_avg_pool2d_default",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "AvgPool",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 98
+                    }
+                },
+                {
+                    "id": "performance_layer/99",
+                    "kind": "performance_layer",
+                    "name": "aten_view_copy_default_2",
+                    "placement": "NPU",
+                    "attributes": {
+                        "op_type": "Conv2D",
+                        "identity_scope": "vela_per_layer_csv",
+                        "layer_index": 99
+                    }
+                }
+            ],
+            "entity_kinds": [
+                {
+                    "id": "performance_layer"
+                }
+            ],
+            "advice": [
+                {
+                    "id": "advice/vela_placement_summary",
+                    "category": "compatibility",
+                    "severity": "info",
+                    "message": "NPU placement: 100 of 100 operators (100%)."
+                },
+                {
+                    "id": "0",
+                    "category": "compatibility",
+                    "severity": "info",
+                    "message": "You don't have any unsupported operators, your model will run completely on NPU. Check the estimated performance by running the following command:  mlia check /lab/model/output_tag1_TOSA-1.0+INT+int16.tosa --target-profile /lab/profiles/u85-256-mid.toml --performance"
+                }
+            ]
+        }
+    ]
+}

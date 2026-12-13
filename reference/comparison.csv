@@ -1,0 +1,4 @@
+MACs,MLIA_total_cycles,MLIA_estimated_ms,MLIA_relative_speedup,FVP_PMU_cycles,FVP_relative_cycle_ratio,delegations,SRAM_read_beats,SRAM_write_beats,external_read_beats,external_write_beats,idle,simulated_CPU_timer,pte_bytes,method_bytes,scores,max_abs_diff_vs_128
+128,11172527,11.172527,1.0,5834679,1.0,1,1133418,411145,446258,98063,389,447798,3470960,753369,1000,0.0
+256,6814196,6.814196,1.6396,3546257,1.6453,1,960297,411871,340048,98063,811,447798,3470880,753369,1000,0.0
+512,3916855,3.916855,2.8524,2269162,2.5713,1,703565,404011,345432,98063,906,447798,3489952,753369,1000,0.0

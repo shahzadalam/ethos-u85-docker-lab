@@ -1,0 +1,6 @@
+128 MACs | 1 delegate calls | 5,834,679 simulated NPU PMU cycles
+256 MACs | 1 delegate calls | 3,546,257 simulated NPU PMU cycles
+512 MACs | 1 delegate calls | 2,269,162 simulated NPU PMU cycles
+256 vs 128, maximum absolute difference in printed scores: 0
+512 vs 128, maximum absolute difference in printed scores: 0
+Default-input agreement is a consistency check only. Accuracy needs labelled samples.

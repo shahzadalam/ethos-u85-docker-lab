@@ -1,0 +1,7 @@
+.git
+runs
+**/__pycache__
+*.env
+.env
+.venv
+FVP*

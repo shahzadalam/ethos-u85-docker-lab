@@ -1,0 +1,5 @@
+ethos-u-vela==4.4.1
+flatbuffers==24.3.25
+flatc==25.12.19rc0
+lxml==6.0.0
+numpy==2.5.5

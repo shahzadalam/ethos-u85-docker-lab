@@ -1,0 +1,23 @@
+[
+  {
+    "target": 128,
+    "fast_scratch_bytes": 385648,
+    "pte_bytes": 3470960,
+    "pte_sha256": "531afef9dd27acec73a00113460391799131ba16e6e58ef9f59abe370ce19cf0",
+    "delegate_sha256": "a6a069865d308fc59db4c60e06489ec503a922a1d26ff6833a3b1762f21fd3d5"
+  },
+  {
+    "target": 256,
+    "fast_scratch_bytes": 385648,
+    "pte_bytes": 3470880,
+    "pte_sha256": "64611cd28eccecceeaf1fb0d515417ad8a9ee7c5ad2064191bd2be7c0f6b63bf",
+    "delegate_sha256": "63c9cfd228b67513d004dbdca8d86b9123214dc929cb9ccbf7bc7c613cc72994"
+  },
+  {
+    "target": 512,
+    "fast_scratch_bytes": 385920,
+    "pte_bytes": 3489952,
+    "pte_sha256": "217bf7e256e7aa00a9c2a98865985d4b4b2906d82496d20c9817ce13a3b3867d",
+    "delegate_sha256": "1d9d66656526e511099c060831b2b5b6e24f7bf1e58436af21aa246a3435fb16"
+  }
+]

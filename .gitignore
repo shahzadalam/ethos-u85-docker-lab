@@ -1,0 +1,9 @@
+runs/
+__pycache__/
+*.pyc
+*.pte
+*.elf
+*.npz
+.env
+.venv/
+FVP*/

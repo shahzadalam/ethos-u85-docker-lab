@@ -1,0 +1,776 @@
+mv2-ethos-u85-128.elf: OK
+mv2-ethos-u85-256.elf: OK
+mv2-ethos-u85-512.elf: OK
+mv2-ethos-u85-128.pte: OK
+mv2-ethos-u85-256.pte: OK
+mv2-ethos-u85-512.pte: OK
+PTE included in elf from file /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-128.pte
+--------------------------------------------------------------------------------
+Build Arm arm-none-eabi executor_runner for ethos-u85-128 PTE: /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-128.pte using Ethos_U85_SYS_DRAM_Mid Dedicated_Sram_384KB  to '/home/demo/ethos-u85-demo/source-build-VFmFu7F7/128'
+--------------------------------------------------------------------------------
+Building with BundleIO/etdump/extra flags:  -DET_BUNDLE_IO=OFF   -DEXECUTORCH_ENABLE_EVENT_TRACER=OFF
+-- The C compiler identification is GNU 13.3.1
+-- The CXX compiler identification is GNU 13.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Fetching Ethos-U content into /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u 24950bd4381b6c51db0349a229f8ba86b8e1093f /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching ethos-u repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u base_rev:24950bd4381b6c51db0349a229f8ba86b8e1093f patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/ethos-u
+~/executorch/examples/arm/ethos-u-scratch/ethos-u ~/executorch
+HEAD is now at 24950bd 25.05 Release
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <demo@host.invalid>) not allowed
+[patch_repo] Patched ethos-u @ tags/25.05-0-g24950bd in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u dir.
+
+~/executorch
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software 55904c3da73c876c6d6c58290938ae217a8b94bd /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching core_software repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software base_rev:55904c3da73c876c6d6c58290938ae217a8b94bd patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/core_software
+~/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software ~/executorch
+HEAD is now at 55904c3 Update SECURITY.md information
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <demo@host.invalid>) not allowed
+[patch_repo] Patched core_software @ tags/25.05-0-g55904c3 in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software dir.
+
+~/executorch
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform 1916a9c984819c35b19c9e5c4c80d47e4e866420 /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching core_platform repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform base_rev:1916a9c984819c35b19c9e5c4c80d47e4e866420 patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/core_platform
+~/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform ~/executorch
+HEAD is now at 1916a9c Update applications to use ethosu_log lib
+[patch_repo] Patched core_platform @ tags/25.02-1-g1916a9c in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform dir.
+
+~/executorch
+-- SYSTEM_CONFIG is Ethos_U85_SYS_DRAM_Mid
+-- MEMORY_MODE is Dedicated_Sram_384KB
+-- ET_NUM_INFERENCES is 1
+-- ET_ARM_BAREMETAL_SCRATCH_TEMP_ALLOCATOR_POOL_SIZE = 0x4000000
+-- ET_ARM_BAREMETAL_FAST_SCRATCH_TEMP_ALLOCATOR_POOL_SIZE = 0x60000
+-- Found Python3: /home/demo/executorch-venv/bin/python3.12 (found version "3.12.16") found components: Interpreter
+Configuring target corstone-320
+-- *******************************************************
+-- PROJECT_NAME                           : ethosu_core_driver
+-- ETHOSU_TARGET_NPU_CONFIG               : ethos-u85-128
+-- CMAKE_SYSTEM_PROCESSOR                 : cortex-m85
+-- CMSIS_PATH                             : /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/cmsis_6
+-- ETHOSU_LOG_ENABLE                      : ON
+-- ETHOSU_LOG_SEVERITY                    : warning
+-- ETHOSU_INFERENCE_TIMEOUT               : Default (no timeout)
+-- *******************************************************
+Downloading https://github.com/google/flatbuffers/archive/v23.5.26.zip
+Downloading https://github.com/google/gemmlowp/archive/719139ce755a0f31cbf1c37f7f98adcc7fc9f425.zip
+Downloading https://github.com/google/ruy/archive/d37128311b445e758136b8602d1bbd2a755e115d.zip
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc
+-- THREADX_ARCH: cortex_m85
+-- THREADX_TOOLCHAIN: gnu
+-- Using default tx_user.h file
+-- *******************************************************
+-- PROJECT_NAME                           : core_software
+-- CORE_SOFTWARE_RTOS                     : All
+-- CORE_SOFTWARE_ACCELERATOR              : NPU
+-- CORE_LOG_ENABLE                        : ON
+-- CORE_LOG_SEVERITY                      : warning
+-- *******************************************************
+-- *******************************************************
+-- PROJECT_NAME                           : ethos-u-corstone-320
+-- FAST_MEMORY_SIZE                       : 0
+-- MEMORY_MODEL                           : sram
+-- MEMORY_ARENA                           : sram
+-- TARGET_CPU                             : cortex-m85
+-- CPU_CACHE_ENABLE                       : OFF
+-- *******************************************************
+Skipping driver_unit_conv application
+Skipping FreeRTOS application
+Skipping ThreadX application
+-- *******************************************************
+-- PROJECT_NAME                           : ethos-u-corstone-320
+-- TR_ARENA_SIZE                          :
+-- MESSAGE_HANDLER_ARENA_SIZE             : 0x200000
+-- *******************************************************
+-- Could NOT find tokenizers (missing: tokenizers_DIR)
+flatccrt library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+etdump library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+bundled_program library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_data_loader library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_flat_tensor library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coreml_util library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coreml_inmemoryfs library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coremldelegate library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+mpsdelegate library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+neuron_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+qnn_executorch_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+custom_ops library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_evalue_util library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_module library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_module_static library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_tensor library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_threadpool library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_training library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+xnnpack_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+vulkan_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_kernels library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_portable_kernels library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+cpublas library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+eigen_blas library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_ops_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_native_cpu_ops_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+quantized_ops_aot_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+torchao_ops_executorch library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+torchao_kernels_aarch64 library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+-- SYSTEM_CONFIG contains 'U85'.
+gen_oplist: No non delagated ops was found in /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-128.pte no ops added to build
+-- Configuring done (12.5s)
+-- Generating done (0.4s)
+-- Build files have been written to: /home/demo/ethos-u85-demo/source-build-VFmFu7F7/128
+[backends/arm/scripts/build_executor_runner.sh] Configured CMAKE
+[  0%] Building C object target/target/drivers/timing_adapter/CMakeFiles/timing_adapter.dir/src/timing_adapter.c.obj
+[  0%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_driver.c.obj
+[ 25%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_device_u85.c.obj
+[ 25%] Generating model_pte.h
+[ 50%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_pmu.c.obj
+[ 50%] Building C object target/target/drivers/uart/CMakeFiles/ethosu_uart_cmsdk_apb.dir/src/uart_cmsdk_apb.c.obj
+[ 50%] Building CXX object target/target/drivers/mailbox/CMakeFiles/ethosu_mailbox.dir/src/mailbox.cpp.obj
+[ 50%] Linking C static library libethosu_uart_cmsdk_apb.a
+[ 75%] Linking C static library libtiming_adapter.a
+[ 75%] Built target ethosu_uart_cmsdk_apb
+[ 75%] Built target timing_adapter
+[ 75%] Linking C static library libethosu_core_driver.a
+[ 75%] Built target ethosu_core_driver
+[ 75%] Linking CXX static library libethosu_mailbox.a
+[ 75%] Built target ethosu_mailbox
+[ 75%] Building CXX object target/target/drivers/mhu_dummy/CMakeFiles/ethosu_mhu_dummy.dir/src/mhu_dummy.cpp.obj
+[ 75%] Linking CXX static library libethosu_mhu_dummy.a
+[ 75%] Built target ethosu_mhu_dummy
+Input: /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-128.pte with 3470960 bytes. Output: /home/demo/ethos-u85-demo/source-build-VFmFu7F7/128/model_pte.h with 20934310 bytes. Section: network_model_sec.
+[ 75%] Built target gen_model_header
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_executor_runner.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_perf_monitor.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/common/src/init.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_memory_allocator.cpp.obj
+[ 75%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/corstone-320/retarget.c.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/corstone-320/target.cpp.obj
+[100%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/Cortex_DFP/Device/ARMCM85/Source/system_ARMCM85.c.obj
+[100%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/drivers/mpu/src/mpu.cpp.obj
+[100%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/Cortex_DFP/Device/ARMCM85/Source/startup_ARMCM85.c.obj
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+[100%] Linking CXX executable arm_executor_runner
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: section `.ddr' type changed to PROGBITS
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: arm_executor_runner: section `.sram' can't be allocated in segment 2
+LOAD: .ddr .sram
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: arm_executor_runner has a LOAD segment with RWX permissions
+[100%] Built target arm_executor_runner
+[backends/arm/scripts/build_executor_runner.sh] Generated arm-none-eabi-gcc elf file:
+/home/demo/ethos-u85-demo/source-build-VFmFu7F7/128/arm_executor_runner
+executable_text: 293820 bytes
+executable_data: 133548008 bytes
+executable_bss:  419036 bytes
+PTE included in elf from file /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-256.pte
+--------------------------------------------------------------------------------
+Build Arm arm-none-eabi executor_runner for ethos-u85-256 PTE: /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-256.pte using Ethos_U85_SYS_DRAM_Mid Dedicated_Sram_384KB  to '/home/demo/ethos-u85-demo/source-build-VFmFu7F7/256'
+--------------------------------------------------------------------------------
+Building with BundleIO/etdump/extra flags:  -DET_BUNDLE_IO=OFF   -DEXECUTORCH_ENABLE_EVENT_TRACER=OFF
+-- The C compiler identification is GNU 13.3.1
+-- The CXX compiler identification is GNU 13.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Fetching Ethos-U content into /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u 24950bd4381b6c51db0349a229f8ba86b8e1093f /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching ethos-u repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u base_rev:24950bd4381b6c51db0349a229f8ba86b8e1093f patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/ethos-u
+~/executorch/examples/arm/ethos-u-scratch/ethos-u ~/executorch
+HEAD is now at 24950bd 25.05 Release
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <demo@host.invalid>) not allowed
+[patch_repo] Patched ethos-u @ tags/25.05-0-g24950bd in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u dir.
+
+~/executorch
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software 55904c3da73c876c6d6c58290938ae217a8b94bd /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching core_software repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software base_rev:55904c3da73c876c6d6c58290938ae217a8b94bd patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/core_software
+~/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software ~/executorch
+HEAD is now at 55904c3 Update SECURITY.md information
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <demo@host.invalid>) not allowed
+[patch_repo] Patched core_software @ tags/25.05-0-g55904c3 in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software dir.
+
+~/executorch
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform 1916a9c984819c35b19c9e5c4c80d47e4e866420 /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching core_platform repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform base_rev:1916a9c984819c35b19c9e5c4c80d47e4e866420 patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/core_platform
+~/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform ~/executorch
+HEAD is now at 1916a9c Update applications to use ethosu_log lib
+[patch_repo] Patched core_platform @ tags/25.02-1-g1916a9c in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform dir.
+
+~/executorch
+-- SYSTEM_CONFIG is Ethos_U85_SYS_DRAM_Mid
+-- MEMORY_MODE is Dedicated_Sram_384KB
+-- ET_NUM_INFERENCES is 1
+-- ET_ARM_BAREMETAL_SCRATCH_TEMP_ALLOCATOR_POOL_SIZE = 0x4000000
+-- ET_ARM_BAREMETAL_FAST_SCRATCH_TEMP_ALLOCATOR_POOL_SIZE = 0x60000
+-- Found Python3: /home/demo/executorch-venv/bin/python3.12 (found version "3.12.16") found components: Interpreter
+Configuring target corstone-320
+-- *******************************************************
+-- PROJECT_NAME                           : ethosu_core_driver
+-- ETHOSU_TARGET_NPU_CONFIG               : ethos-u85-256
+-- CMAKE_SYSTEM_PROCESSOR                 : cortex-m85
+-- CMSIS_PATH                             : /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/cmsis_6
+-- ETHOSU_LOG_ENABLE                      : ON
+-- ETHOSU_LOG_SEVERITY                    : warning
+-- ETHOSU_INFERENCE_TIMEOUT               : Default (no timeout)
+-- *******************************************************
+Downloading https://github.com/google/flatbuffers/archive/v23.5.26.zip
+Downloading https://github.com/google/gemmlowp/archive/719139ce755a0f31cbf1c37f7f98adcc7fc9f425.zip
+Downloading https://github.com/google/ruy/archive/d37128311b445e758136b8602d1bbd2a755e115d.zip
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc
+-- THREADX_ARCH: cortex_m85
+-- THREADX_TOOLCHAIN: gnu
+-- Using default tx_user.h file
+-- *******************************************************
+-- PROJECT_NAME                           : core_software
+-- CORE_SOFTWARE_RTOS                     : All
+-- CORE_SOFTWARE_ACCELERATOR              : NPU
+-- CORE_LOG_ENABLE                        : ON
+-- CORE_LOG_SEVERITY                      : warning
+-- *******************************************************
+-- *******************************************************
+-- PROJECT_NAME                           : ethos-u-corstone-320
+-- FAST_MEMORY_SIZE                       : 0
+-- MEMORY_MODEL                           : sram
+-- MEMORY_ARENA                           : sram
+-- TARGET_CPU                             : cortex-m85
+-- CPU_CACHE_ENABLE                       : OFF
+-- *******************************************************
+Skipping driver_unit_conv application
+Skipping FreeRTOS application
+Skipping ThreadX application
+-- *******************************************************
+-- PROJECT_NAME                           : ethos-u-corstone-320
+-- TR_ARENA_SIZE                          :
+-- MESSAGE_HANDLER_ARENA_SIZE             : 0x200000
+-- *******************************************************
+-- Could NOT find tokenizers (missing: tokenizers_DIR)
+flatccrt library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+etdump library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+bundled_program library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_data_loader library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_flat_tensor library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coreml_util library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coreml_inmemoryfs library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coremldelegate library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+mpsdelegate library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+neuron_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+qnn_executorch_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+custom_ops library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_evalue_util library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_module library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_module_static library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_tensor library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_threadpool library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_training library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+xnnpack_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+vulkan_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_kernels library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_portable_kernels library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+cpublas library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+eigen_blas library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_ops_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_native_cpu_ops_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+quantized_ops_aot_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+torchao_ops_executorch library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+torchao_kernels_aarch64 library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+-- SYSTEM_CONFIG contains 'U85'.
+gen_oplist: No non delagated ops was found in /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-256.pte no ops added to build
+-- Configuring done (10.5s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/demo/ethos-u85-demo/source-build-VFmFu7F7/256
+[backends/arm/scripts/build_executor_runner.sh] Configured CMAKE
+[  0%] Building C object target/target/drivers/timing_adapter/CMakeFiles/timing_adapter.dir/src/timing_adapter.c.obj
+[  0%] Generating model_pte.h
+[  0%] Building CXX object target/target/drivers/mailbox/CMakeFiles/ethosu_mailbox.dir/src/mailbox.cpp.obj
+[ 25%] Building C object target/target/drivers/uart/CMakeFiles/ethosu_uart_cmsdk_apb.dir/src/uart_cmsdk_apb.c.obj
+[ 50%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_pmu.c.obj
+[ 50%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_driver.c.obj
+[ 50%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_device_u85.c.obj
+[ 50%] Linking C static library libethosu_uart_cmsdk_apb.a
+[ 75%] Linking C static library libtiming_adapter.a
+[ 75%] Built target ethosu_uart_cmsdk_apb
+[ 75%] Built target timing_adapter
+[ 75%] Linking C static library libethosu_core_driver.a
+[ 75%] Built target ethosu_core_driver
+[ 75%] Linking CXX static library libethosu_mailbox.a
+[ 75%] Built target ethosu_mailbox
+[ 75%] Building CXX object target/target/drivers/mhu_dummy/CMakeFiles/ethosu_mhu_dummy.dir/src/mhu_dummy.cpp.obj
+[ 75%] Linking CXX static library libethosu_mhu_dummy.a
+[ 75%] Built target ethosu_mhu_dummy
+Input: /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-256.pte with 3470880 bytes. Output: /home/demo/ethos-u85-demo/source-build-VFmFu7F7/256/model_pte.h with 20933827 bytes. Section: network_model_sec.
+[ 75%] Built target gen_model_header
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_executor_runner.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_perf_monitor.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_memory_allocator.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/common/src/init.cpp.obj
+[ 75%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/corstone-320/retarget.c.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/corstone-320/target.cpp.obj
+[100%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/Cortex_DFP/Device/ARMCM85/Source/system_ARMCM85.c.obj
+[100%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/drivers/mpu/src/mpu.cpp.obj
+[100%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/Cortex_DFP/Device/ARMCM85/Source/startup_ARMCM85.c.obj
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+[100%] Linking CXX executable arm_executor_runner
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: section `.ddr' type changed to PROGBITS
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: arm_executor_runner: section `.sram' can't be allocated in segment 2
+LOAD: .ddr .sram
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: arm_executor_runner has a LOAD segment with RWX permissions
+[100%] Built target arm_executor_runner
+[backends/arm/scripts/build_executor_runner.sh] Generated arm-none-eabi-gcc elf file:
+/home/demo/ethos-u85-demo/source-build-VFmFu7F7/256/arm_executor_runner
+executable_text: 293820 bytes
+executable_data: 133547928 bytes
+executable_bss:  419036 bytes
+PTE included in elf from file /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-512.pte
+--------------------------------------------------------------------------------
+Build Arm arm-none-eabi executor_runner for ethos-u85-512 PTE: /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-512.pte using Ethos_U85_SYS_DRAM_Mid Dedicated_Sram_384KB  to '/home/demo/ethos-u85-demo/source-build-VFmFu7F7/512'
+--------------------------------------------------------------------------------
+Building with BundleIO/etdump/extra flags:  -DET_BUNDLE_IO=OFF   -DEXECUTORCH_ENABLE_EVENT_TRACER=OFF
+-- The C compiler identification is GNU 13.3.1
+-- The CXX compiler identification is GNU 13.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Fetching Ethos-U content into /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u 24950bd4381b6c51db0349a229f8ba86b8e1093f /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching ethos-u repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u base_rev:24950bd4381b6c51db0349a229f8ba86b8e1093f patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/ethos-u
+~/executorch/examples/arm/ethos-u-scratch/ethos-u ~/executorch
+HEAD is now at 24950bd 25.05 Release
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <demo@host.invalid>) not allowed
+[patch_repo] Patched ethos-u @ tags/25.05-0-g24950bd in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u dir.
+
+~/executorch
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software 55904c3da73c876c6d6c58290938ae217a8b94bd /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching core_software repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software base_rev:55904c3da73c876c6d6c58290938ae217a8b94bd patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/core_software
+~/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software ~/executorch
+HEAD is now at 55904c3 Update SECURITY.md information
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <demo@host.invalid>) not allowed
+[patch_repo] Patched core_software @ tags/25.05-0-g55904c3 in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software dir.
+
+~/executorch
+'bash' '-c' 'pwd && source backends/arm/scripts/utils.sh && patch_repo /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform 1916a9c984819c35b19c9e5c4c80d47e4e866420 /home/demo/executorch/examples/arm/ethos-u-setup'
+/home/demo/executorch
+[patch_repo] Patching core_platform repo_dir:/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform base_rev:1916a9c984819c35b19c9e5c4c80d47e4e866420 patch_dir:/home/demo/executorch/examples/arm/ethos-u-setup/core_platform
+~/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform ~/executorch
+HEAD is now at 1916a9c Update applications to use ethosu_log lib
+[patch_repo] Patched core_platform @ tags/25.02-1-g1916a9c in /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform dir.
+
+~/executorch
+-- SYSTEM_CONFIG is Ethos_U85_SYS_DRAM_Mid
+-- MEMORY_MODE is Dedicated_Sram_384KB
+-- ET_NUM_INFERENCES is 1
+-- ET_ARM_BAREMETAL_SCRATCH_TEMP_ALLOCATOR_POOL_SIZE = 0x4000000
+-- ET_ARM_BAREMETAL_FAST_SCRATCH_TEMP_ALLOCATOR_POOL_SIZE = 0x60000
+-- Found Python3: /home/demo/executorch-venv/bin/python3.12 (found version "3.12.16") found components: Interpreter
+Configuring target corstone-320
+-- *******************************************************
+-- PROJECT_NAME                           : ethosu_core_driver
+-- ETHOSU_TARGET_NPU_CONFIG               : ethos-u85-512
+-- CMAKE_SYSTEM_PROCESSOR                 : cortex-m85
+-- CMSIS_PATH                             : /home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/cmsis_6
+-- ETHOSU_LOG_ENABLE                      : ON
+-- ETHOSU_LOG_SEVERITY                    : warning
+-- ETHOSU_INFERENCE_TIMEOUT               : Default (no timeout)
+-- *******************************************************
+Downloading https://github.com/google/flatbuffers/archive/v23.5.26.zip
+Downloading https://github.com/google/gemmlowp/archive/719139ce755a0f31cbf1c37f7f98adcc7fc9f425.zip
+Downloading https://github.com/google/ruy/archive/d37128311b445e758136b8602d1bbd2a755e115d.zip
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc
+-- THREADX_ARCH: cortex_m85
+-- THREADX_TOOLCHAIN: gnu
+-- Using default tx_user.h file
+-- *******************************************************
+-- PROJECT_NAME                           : core_software
+-- CORE_SOFTWARE_RTOS                     : All
+-- CORE_SOFTWARE_ACCELERATOR              : NPU
+-- CORE_LOG_ENABLE                        : ON
+-- CORE_LOG_SEVERITY                      : warning
+-- *******************************************************
+-- *******************************************************
+-- PROJECT_NAME                           : ethos-u-corstone-320
+-- FAST_MEMORY_SIZE                       : 0
+-- MEMORY_MODEL                           : sram
+-- MEMORY_ARENA                           : sram
+-- TARGET_CPU                             : cortex-m85
+-- CPU_CACHE_ENABLE                       : OFF
+-- *******************************************************
+Skipping driver_unit_conv application
+Skipping FreeRTOS application
+Skipping ThreadX application
+-- *******************************************************
+-- PROJECT_NAME                           : ethos-u-corstone-320
+-- TR_ARENA_SIZE                          :
+-- MESSAGE_HANDLER_ARENA_SIZE             : 0x200000
+-- *******************************************************
+-- Could NOT find tokenizers (missing: tokenizers_DIR)
+flatccrt library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+etdump library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+bundled_program library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_data_loader library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_flat_tensor library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coreml_util library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coreml_inmemoryfs library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+coremldelegate library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+mpsdelegate library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+neuron_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+qnn_executorch_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+custom_ops library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_evalue_util library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_module library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_module_static library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_tensor library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_threadpool library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+extension_training library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+xnnpack_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+vulkan_backend library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_kernels library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_portable_kernels library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+cpublas library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+eigen_blas library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_ops_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+optimized_native_cpu_ops_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+quantized_ops_aot_lib library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+torchao_ops_executorch library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+torchao_kernels_aarch64 library is not found.
+             If needed rebuild with the proper options in CMakeLists.txt
+-- SYSTEM_CONFIG contains 'U85'.
+gen_oplist: No non delagated ops was found in /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-512.pte no ops added to build
+-- Configuring done (9.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/demo/ethos-u85-demo/source-build-VFmFu7F7/512
+[backends/arm/scripts/build_executor_runner.sh] Configured CMAKE
+[  0%] Building C object target/target/drivers/timing_adapter/CMakeFiles/timing_adapter.dir/src/timing_adapter.c.obj
+[  0%] Generating model_pte.h
+[  0%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_driver.c.obj
+[ 25%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_pmu.c.obj
+[ 25%] Building C object target/target/core_software/core_driver/CMakeFiles/ethosu_core_driver.dir/src/ethosu_device_u85.c.obj
+[ 50%] Building C object target/target/drivers/uart/CMakeFiles/ethosu_uart_cmsdk_apb.dir/src/uart_cmsdk_apb.c.obj
+[ 50%] Building CXX object target/target/drivers/mailbox/CMakeFiles/ethosu_mailbox.dir/src/mailbox.cpp.obj
+[ 75%] Linking C static library libtiming_adapter.a
+[ 75%] Linking C static library libethosu_uart_cmsdk_apb.a
+[ 75%] Built target timing_adapter
+[ 75%] Built target ethosu_uart_cmsdk_apb
+[ 75%] Linking C static library libethosu_core_driver.a
+[ 75%] Built target ethosu_core_driver
+[ 75%] Linking CXX static library libethosu_mailbox.a
+[ 75%] Built target ethosu_mailbox
+[ 75%] Building CXX object target/target/drivers/mhu_dummy/CMakeFiles/ethosu_mhu_dummy.dir/src/mhu_dummy.cpp.obj
+[ 75%] Linking CXX static library libethosu_mhu_dummy.a
+[ 75%] Built target ethosu_mhu_dummy
+Input: /home/demo/ethos-u85-demo/artifacts/mv2-ethos-u85-512.pte with 3489952 bytes. Output: /home/demo/ethos-u85-demo/source-build-VFmFu7F7/512/model_pte.h with 21048855 bytes. Section: network_model_sec.
+[ 75%] Built target gen_model_header
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_executor_runner.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_perf_monitor.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/arm_memory_allocator.cpp.obj
+[ 75%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/corstone-320/retarget.c.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/common/src/init.cpp.obj
+[ 75%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/targets/corstone-320/target.cpp.obj
+[100%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/Cortex_DFP/Device/ARMCM85/Source/system_ARMCM85.c.obj
+[100%] Building CXX object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_platform/drivers/mpu/src/mpu.cpp.obj
+[100%] Building C object CMakeFiles/arm_executor_runner.dir/home/demo/executorch/examples/arm/ethos-u-scratch/ethos-u/core_software/Cortex_DFP/Device/ARMCM85/Source/startup_ARMCM85.c.obj
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_ARENA" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "ETHOSU_MODEL" redefined
+<command-line>: note: this is the location of the previous definition
+[100%] Linking CXX executable arm_executor_runner
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: section `.ddr' type changed to PROGBITS
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: arm_executor_runner: section `.sram' can't be allocated in segment 2
+LOAD: .ddr .sram
+/home/demo/executorch/examples/arm/ethos-u-scratch/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: arm_executor_runner has a LOAD segment with RWX permissions
+[100%] Built target arm_executor_runner
+[backends/arm/scripts/build_executor_runner.sh] Generated arm-none-eabi-gcc elf file:
+/home/demo/ethos-u85-demo/source-build-VFmFu7F7/512/arm_executor_runner
+executable_text: 293820 bytes
+executable_data: 133567000 bytes
+executable_bss:  419036 bytes
+Rebuilt runners: /home/demo/ethos-u85-demo/source-build-VFmFu7F7
+Logs: /home/demo/ethos-u85-demo/replay-IressUjh

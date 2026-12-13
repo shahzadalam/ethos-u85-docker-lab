@@ -1,2 +1,70 @@
-# ethos-u85-docker-lab
-Size Arm Ethos-U85 for MobileNetV2 with MLIA, Vela 4.4.1 and ExecuTorch. Compare 128, 256 and 512 MACs using Corstone-320 FVP logs and an interactive HTML report.
+# Sizing Arm Ethos-U85 for MobileNetV2
+
+**Which is the smallest NPU that fits a 5 ms inference budget?** Use the same quantized graph on 128, 256 and 512 MAC configurations. Start with the archived evidence, change the budget to 7 ms, then check how the compiler's prediction compares with Corstone-320 simulator counters.
+
+[Interactive report](reference/index.html) · [Comparison CSV](reference/comparison.csv) · [Build and execution logs](reference/logs) · [Operator and compatibility reports](reference/reports) · [Lab notes](LAB.md)
+
+Download the HTML or open it from your clone. GitHub's source viewer shows the file as code. The report works offline.
+
+| MACs | MLIA total cycles | Estimated NPU time at 1 GHz | FVP NPU PMU cycles | MLIA ratio | FVP ratio |
+|---:|---:|---:|---:|---:|---:|
+| 128 | 11,172,527 | 11.173 ms | 5,834,679 | 1.000× | 1.000× |
+| 256 | 6,814,196 | 6.814 ms | 3,546,257 | 1.640× | 1.645× |
+| 512 | 3,916,855 | 3.917 ms | 2,269,162 | 2.852× | 2.571× |
+
+Each ratio uses the 128-MAC count from its own column as the baseline. The three WSL runs completed one delegate invocation each and matched on all 1,000 printed scores for the default input. **The FVP is a functional simulator.** Its counters cannot establish hardware latency. The compiler models DRAM Mid, 384 KiB dedicated SRAM and 1 GHz. The original logs do not establish equivalent FVP timing.
+
+## Start with the evidence
+
+Use Bash on Linux x86-64 or Ubuntu under WSL2. Work in the Linux filesystem. Python 3 and standard GNU tools are enough for this check.
+
+```bash
+git clone https://github.com/shahzadalam/ethos-u85-docker-lab.git
+cd ethos-u85-docker-lab
+bash lab.sh reference
+```
+
+This recomputes the recorded comparison from three UART logs, checks the model hashes and verifies the CSV and HTML counters. Open `reference/index.html`. On WSL, run `explorer.exe reference` and double-click `index.html`.
+
+## Run the experiment
+
+Use Docker Engine with Linux containers or Docker Desktop with WSL integration. The initial builds need internet access and substantial disk and RAM for PyTorch, ExecuTorch and submodules. The firmware build uses one compiler job at a time. Use a normal Linux user with Docker access. Keep your simulator installation outside the checkout.
+
+| Command | What runs | Requires FVP |
+|---|---|---|
+| `bash lab.sh reference` | Check recorded results offline | No |
+| `bash lab.sh models` | Run six MLIA checks, independently compile with Vela and package three PTEs | No |
+| `bash lab.sh build` | Repeat the model stage, build the Arm runtime and link three fresh ELFs | No |
+| `bash lab.sh all` | Build everything and execute all three configurations, then generate HTML and CSV | Yes |
+
+**First try the model stage.** This starts at the supplied TOSA export. The original ExecuTorch plan retains the input and output quantization parameters. The NPU delegate is regenerated for every MAC count. Training, calibration and PyTorch export are outside this lab.
+
+```bash
+bash lab.sh models
+```
+
+**For the full run**, obtain the Linux x86-64 Corstone-320 FVP from Arm, review its terms and install it using [Arm's instructions](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/mlek/fvp/). Set `FVP_ROOT` to the installation directory containing `models/`. The container mounts it read-only and runs the simulator with networking disabled. The FVP is supplied by the learner.
+
+For an existing ExecuTorch lab installation in WSL, run the following from this repository.
+
+```bash
+source ~/executorch/examples/arm/ethos-u-scratch/setup_path.sh
+export FVP_ROOT="$(dirname "$(dirname "$(dirname "$(realpath "$(command -v FVP_Corstone_SSE-320)")")")")"
+test -d "$FVP_ROOT/models" && bash lab.sh all
+```
+
+If your installation already lives at `~/executorch/examples/arm/ethos-u-scratch/FVP-corstone320`, simply run `bash lab.sh all`.
+
+Each new build prints its unique `runs/run-…` folder. Open that folder's `index.html` for local counters. The folder also holds `comparison.csv`, `artifacts/`, `logs/`, `reports/`, build transcripts and Docker image IDs. If the launch fails after a build, set `run` to the printed folder or select the latest build as below. Check the selected directory first.
+
+```bash
+run=$(ls -dt runs/run-*/ | head -1)
+echo "$run"
+FVP_TIMEOUT=1800 bash lab.sh fvp "$run"
+```
+
+If your FVP needs a host-specific setup, use `bash lab.sh build` and then `bash scripts/fvp.sh "$run"` with that build's folder and the FVP on your host PATH. Each ELF is checked against the PTE and run with the matching MAC count. Only a completed three-target comparison produces a new HTML report.
+
+## Verification status
+
+The archived firmware builds and simulator runs came from Ubuntu WSL. The six analysis checks and three PTE builds were repeated outside Docker. The new PTEs only differ from the original files in the anonymized debug path. The Docker firmware build and the mounted FVP run still need a clean end-to-end test. External build dependencies and the local FVP version can change results. See [lab notes](LAB.md) before interpreting differences.
