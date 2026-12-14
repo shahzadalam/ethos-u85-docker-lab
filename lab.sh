@@ -60,8 +60,14 @@ stage() {
     local tag="ethos-u85-lab:$name"
     docker build --progress=plain --platform linux/amd64 --build-arg LAB_UID="$(id -u)" \
         --build-arg LAB_GID="$(id -g)" --target "$name" -t "$tag" . 2>&1 | tee "$out/docker-$name.log"
+    echo "Checking $tag image"
     docker image inspect "$tag" --format '{{.Id}}' > "$out/image-$name.txt"
-    docker run --rm --platform linux/amd64 -v "$out:/out" "$@" "$tag" 2>&1 | tee "$out/stage-$name.log"
+    echo "Launching $name container"
+    docker run --rm --platform linux/amd64 -v "$out:/out" "$@" "$tag" 2>&1 | tee "$out/stage-$name.log" || {
+        local rc=$?
+        echo "$name stage failed (exit $rc). See $out/stage-$name.log" >&2
+        return "$rc"
+    }
 }
 if [[ $mode != fvp && $mode != firmware ]]; then
     stage analyze
@@ -71,5 +77,9 @@ if [[ $mode != fvp ]]; then
     export_firmware
     if [[ $mode != all ]]; then exit 0; fi
 fi
-stage simulator --network none -v "$fvp:/opt/fvp:ro" -e FVP_TIMEOUT="${FVP_TIMEOUT:-600}"
+stage simulator --network none -e FVP_ROOT=/opt/fvp -v "$fvp:/opt/fvp:ro" -e FVP_TIMEOUT="${FVP_TIMEOUT:-600}"
+if [[ ! -s "$out/index.html" || ! -s "$out/comparison.csv" ]]; then
+    echo "Simulator exited without a report. Check $out/stage-simulator.log" >&2
+    exit 1
+fi
 echo "Open $out/index.html"
