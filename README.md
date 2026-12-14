@@ -2,9 +2,26 @@
 
 **Which is the smallest NPU that fits a 5 ms inference budget?** Use the same quantized graph on 128, 256 and 512 MAC configurations. Start with the archived evidence, change the budget to 7 ms, then check how the compiler's prediction compares with Corstone-320 simulator counters.
 
-[Docker results (HTML)](result.html) · [Docker execution log](reference/logs/docker-fvp-v3.log) · [Original WSL report](reference/index.html) · [Comparison CSV](reference/comparison.csv) · [Build and execution logs](reference/logs) · [Operator and compatibility reports](reference/reports) · [Lab notes](LAB.md)
+[Download the interactive report](https://github.com/shahzadalam/ethos-u85-docker-lab/raw/refs/heads/main/result.html) · [Execution log](reference/logs/docker-fvp-v3.log#L3276-L3279) · [Troubleshooting](TROUBLESHOOTING.md) · [Lab guide](LAB.md)
 
-Open **[result.html](result.html)** and select **Download raw file**. Open the downloaded file in a browser to explore the results offline. Try switching the NPU budget from 5 ms to 7 ms.
+## My Docker run on WSL2
+
+I ran the same MobileNetV2 graph on three Corstone-320 FVP configurations using Docker on Ubuntu WSL2. Run `run-eVC9vPGO` used [Fast Models 11.27.25](reference/logs/docker-fvp-v3.log#L120-L126). The screenshot below shows the 512-MAC run in the report.
+
+[![Docker report showing all three cycle counts and the 512-MAC launch, PTE load, delegation, PMU count and completion](docs/docker-run.png)](reference/logs/docker-fvp-v3.log#L2254)
+
+Open [result.html](result.html) using **Download raw file** and open the saved file in a browser. Under **02 Execution log**, select a target. Each highlighted count links to the corresponding UART line on GitHub. The complete log is also searchable offline.
+
+**Recorded output** · [128 MACs](reference/logs/docker-fvp-v3.log#L156) · [256 MACs](reference/logs/docker-fvp-v3.log#L1205) · [512 MACs](reference/logs/docker-fvp-v3.log#L2254)
+
+```text
+128 MACs   MLIA 11.173 ms   FVP 5,834,679 PMU cycles
+256 MACs   MLIA 6.814 ms   FVP 3,546,257 PMU cycles
+512 MACs   MLIA 3.917 ms   FVP 2,269,162 PMU cycles
+All 1,000 printed scores match. Accuracy requires labelled inputs.
+```
+
+## What changes when MAC count increases?
 
 | MACs | MLIA total cycles | Estimated NPU time at 1 GHz | FVP NPU PMU cycles | MLIA ratio | FVP ratio |
 |---:|---:|---:|---:|---:|---:|
@@ -12,7 +29,7 @@ Open **[result.html](result.html)** and select **Download raw file**. Open the d
 | 256 | 6,814,196 | 6.814 ms | 3,546,257 | 1.640× | 1.645× |
 | 512 | 3,916,855 | 3.917 ms | 2,269,162 | 2.852× | 2.571× |
 
-Each ratio uses the 128-MAC count from its own column as the baseline. The three WSL runs completed one delegate invocation each and matched on all 1,000 printed scores for the default input. **The FVP is a functional simulator.** Its counters cannot establish hardware latency. The compiler models DRAM Mid, 384 KiB dedicated SRAM and 1 GHz. The original logs do not establish equivalent FVP timing.
+Each ratio uses the 128-MAC count from its own column as the baseline. The three Docker runs completed one delegate invocation each and matched on all 1,000 printed scores for the default input. **The FVP is a functional simulator.** Its counters cannot establish hardware latency. The compiler models DRAM Mid, 384 KiB dedicated SRAM and 1 GHz. The original logs do not establish equivalent FVP timing.
 
 ## Start with the evidence
 
@@ -22,9 +39,12 @@ Use Bash on Linux x86-64 or Ubuntu under WSL2. Work in the Linux filesystem. Pyt
 git clone https://github.com/shahzadalam/ethos-u85-docker-lab.git
 cd ethos-u85-docker-lab
 bash lab.sh reference
+python3 scripts/verify_run.py
 ```
 
-This recomputes the recorded comparison from three UART logs, checks the model hashes and verifies the CSV and HTML counters. Open `reference/index.html`. On WSL, run `explorer.exe reference` and double-click `index.html`.
+The first check validates the model hashes, native UART logs and comparison files. The second checks the embedded log against the published transcript and its SHA-256, then compares the loaded PTE sizes, delegations, PMU counters, scores and MLIA estimates with the reference files. It works offline.
+
+[Native WSL report](reference/index.html) · [Comparison CSV](reference/comparison.csv) · [Build and execution logs](reference/logs) · [Operator and compatibility reports](reference/reports)
 
 ## Run the experiment
 
