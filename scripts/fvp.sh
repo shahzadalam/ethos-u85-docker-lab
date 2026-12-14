@@ -29,6 +29,18 @@ else
     exe=$(command -v FVP_Corstone_SSE-320) || { echo 'Set FVP_ROOT or enable the FVP on PATH.' >&2; exit 2; }
 fi
 echo "Simulator executable: $exe"
+phase="shared library checks"
+# Resolve the installed Linux binary with the same paths as the actual run.
+# Some releases use a wrapper script, for which ldd cannot enumerate libraries.
+if command -v ldd >/dev/null; then
+    deps="$logs/fvp-libraries.txt"
+    LC_ALL=C ldd "$exe" >"$deps" 2>&1 || true
+    if grep -Fq '=> not found' "$deps"; then
+        echo "Missing FVP shared libraries (see logs/fvp-libraries.txt):" >&2
+        grep -F '=> not found' "$deps" >&2
+        exit 127
+    fi
+fi
 phase="version check"
 if ! "$exe" --version 2>&1 | tee "$logs/fvp-version.txt"; then
     echo 'Version check failed. Trying the actual inference command.' >&2

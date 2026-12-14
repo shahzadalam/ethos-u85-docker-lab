@@ -33,7 +33,7 @@ The archived logs retain the compiler and simulator evidence, including build wa
 | Git patching failure | The initial WSL log had six identity errors. Its helper printed “Patched” even after a failure. The container sets a build-only identity and checks the patch result. Inspect the first failure in the new log. |
 | Memory macro or linker warnings | The WSL build redefined ETHOSU_MODEL and ETHOSU_ARENA and reported .ddr, .sram and RWX segment diagnostics. Verify effective definitions, linker placement and timing settings before claiming memory fit or hardware performance. |
 | The simulator image builds but no counters appear | Use `set -o pipefail` before piping to `tee`. Check the run's `stage-simulator.log` and `logs/fvp-version.txt`. The launcher uses the mounted executable and bundled Python libraries directly. A successful run must produce both `index.html` and `comparison.csv`. Retry with the same firmware folder. |
-| Missing FVP shared library | Mount the complete installation including scripts and libraries. Check the runtime setup from Arm. The host fallback can use an existing working installation. |
+| Missing FVP shared library | The simulator image installs libatomic1 and tests loading libatomic.so.1 during its build. Mount the complete FVP installation with its bundled libraries. Check `logs/fvp-libraries.txt` for missing dependencies of the executable. Libraries loaded later by plugins can still fail at runtime. |
 | Missing scores or delegation | Check the target, PTE and ELF pairing, simulator timeout and UART log. A simulator shutdown after the completion marker is expected. |
 | Unexpected compiler estimates | Inspect the MLIA JSON and dependency versions before changing the reference. Keep the old run for comparison. |
 

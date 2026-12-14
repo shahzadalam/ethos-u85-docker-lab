@@ -54,6 +54,10 @@ COPY --from=link-runners /home/ubuntu/out/artifacts/*.elf /home/ubuntu/out/artif
 COPY --from=link-runners /home/ubuntu/out/logs/ /logs/
 
 FROM base AS simulator
+# The Linux x86-64 FVP dynamically links the GCC atomic runtime.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libatomic1 \
+    && python3 -c 'import ctypes; ctypes.CDLL("libatomic.so.1")' \
+    && rm -rf /var/lib/apt/lists/*
 USER ubuntu
 COPY . /lab/
 CMD ["bash","scripts/fvp.sh","/out"]
