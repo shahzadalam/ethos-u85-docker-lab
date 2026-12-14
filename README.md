@@ -2,9 +2,9 @@
 
 **Which is the smallest NPU that fits a 5 ms inference budget?** Use the same quantized graph on 128, 256 and 512 MAC configurations. Start with the archived evidence, change the budget to 7 ms, then check how the compiler's prediction compares with Corstone-320 simulator counters.
 
-[Interactive report](reference/index.html) · [Comparison CSV](reference/comparison.csv) · [Build and execution logs](reference/logs) · [Operator and compatibility reports](reference/reports) · [Lab notes](LAB.md)
+[Docker results (HTML)](result.html) · [Docker execution log](reference/logs/docker-fvp-v3.log) · [Original WSL report](reference/index.html) · [Comparison CSV](reference/comparison.csv) · [Build and execution logs](reference/logs) · [Operator and compatibility reports](reference/reports) · [Lab notes](LAB.md)
 
-Download the HTML or open it from your clone. GitHub's source viewer shows the file as code. The report works offline.
+Open **[result.html](result.html)** and select **Download raw file**. Open the downloaded file in a browser to explore the results offline. Try switching the NPU budget from 5 ms to 7 ms.
 
 | MACs | MLIA total cycles | Estimated NPU time at 1 GHz | FVP NPU PMU cycles | MLIA ratio | FVP ratio |
 |---:|---:|---:|---:|---:|---:|
@@ -77,4 +77,4 @@ If your FVP needs a host-specific setup, use `bash lab.sh build` and then `bash 
 
 ## Verification status
 
-The archived firmware builds and simulator runs came from Ubuntu WSL. The six analysis checks and three PTE builds also passed inside Docker on WSL. The new PTEs only differ from the original files in the anonymized debug path. The ExecuTorch wheel and Arm runtime libraries built in Docker on WSL. The Docker firmware build exported all three ELFs and verified the embedded PTEs. Live execution with the mounted FVP in Docker still needs confirmation. External build dependencies and the local FVP version can change results. See [lab notes](LAB.md) before interpreting differences.
+The archived firmware builds and simulator runs came from Ubuntu WSL. The six analysis checks and three PTE builds also passed inside Docker on WSL. The new PTEs only differ from the original files in the anonymized debug path. The ExecuTorch wheel and Arm runtime libraries built in Docker on WSL. The Docker firmware build exported all three ELFs and verified the embedded PTEs. The Docker run completed on the mounted Corstone-320 FVP (Fast Models 11.27.25). For each MAC configuration, the PMU counters and all 1,000 printed scores matched the native WSL reference. The shared log abbreviates the home directory and displays the UART end-of-transmission byte as [EOT]. External build dependencies and the local FVP version can change results. See [lab notes](LAB.md) before interpreting differences.
