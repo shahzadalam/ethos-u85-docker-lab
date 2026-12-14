@@ -4,13 +4,15 @@
 
 [Download the interactive report](https://github.com/shahzadalam/ethos-u85-docker-lab/raw/refs/heads/main/result.html) · [Execution log](reference/logs/docker-fvp-v3.log#L3276-L3279) · [Troubleshooting](TROUBLESHOOTING.md) · [Lab guide](LAB.md)
 
-## My Docker run on WSL2
+## Recorded Docker run
 
-I ran the same MobileNetV2 graph on three Corstone-320 FVP configurations using Docker on Ubuntu WSL2. Run `run-eVC9vPGO` used [Fast Models 11.27.25](reference/logs/docker-fvp-v3.log#L120-L126). The screenshot below shows the 512-MAC run in the report.
+The same MobileNetV2 graph ran on three Corstone-320 FVP configurations using Docker. Run `run-eVC9vPGO` used [Fast Models 11.27.25](reference/logs/docker-fvp-v3.log#L120-L126). The screenshot below shows the 512-MAC run in the report.
 
 [![Docker report showing all three cycle counts and the 512-MAC launch, PTE load, delegation, PMU count and completion](docs/docker-run.png)](reference/logs/docker-fvp-v3.log#L2254)
 
 Open [result.html](result.html) using **Download raw file** and open the saved file in a browser. Under **02 Execution log**, select a target. Each highlighted count links to the corresponding UART line on GitHub. The complete log is also searchable offline.
+
+Under **04 Scaling efficiency**, compare the ideal 4× gain with the observed 2.57× cycle ratio. Try the investigation exercise and use the external read counters to explain what you would test next.
 
 **Recorded output** · [128 MACs](reference/logs/docker-fvp-v3.log#L156) · [256 MACs](reference/logs/docker-fvp-v3.log#L1205) · [512 MACs](reference/logs/docker-fvp-v3.log#L2254)
 
